@@ -8,8 +8,10 @@
 
 ## 🏆 Stats
 
-[![My Awesome Stats](https://awesome-github-stats.azurewebsites.net/user-stats/ikhsanprasetyo?cardType=level&theme=github-dark&fontFamily=&preferLogin=false)](https://git.io/awesome-stats-card)
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ikhsanprasetyo&hide_progress=false&layout=donut&size_weight=0.5&count_weight=0.5&theme=dark&border_color=384373&bg_color=384373&text_color=E7E7E7&title_color=7186E6&border_radius=4&card_width=280" height="200" style="display:inline-block;">
+<p align="left">
+  <img src="https://github-readme-stats.vercel.app/api?username=ikhsanprasetyo&show_icons=true&theme=dark&border_color=384373&bg_color=384373&text_color=E7E7E7&title_color=7186E6&border_radius=4" height="200" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ikhsanprasetyo&hide_progress=false&layout=donut&size_weight=0.5&count_weight=0.5&theme=dark&border_color=384373&bg_color=384373&text_color=E7E7E7&title_color=7186E6&border_radius=4&card_width=280" height="200" alt="Top Languages" />
+</p>
 
 ## 🔧 Skill
 
@@ -17,10 +19,10 @@
 - Develop Windows Apps, Windows Kernel Driver, Web Apps, Machine Learning
 - ReactJs, NextJs, Svelte, React Native, Redux, React Router, React Query, Tailwind, Bootstrap
 - ImGui
-- PostgreSQL, MongoDB, MySQL, SQLite
-- Docker, Kubernetes
+- PostgreSQL, MongoDB, MariaDB, MySQL, SQLite, Redis
+- Docker, Kubernetes, Nginx
 - Familiar with Windows, Linux operating systems
-- IDA Pro, Ghidra, Reclass.Net
+- IDA Pro, Ghidra, x64dbg, Reclass.Net, dnSpy, Cheat Engines.Net
 
 ## 💻 My Tech Stack
 
