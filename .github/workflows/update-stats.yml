@@ -23,13 +23,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Clone github-readme-stats
         run: |
           git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
           cd /tmp/grs
-          npm ci --omit=dev
+          npm install --omit=dev --no-audit --no-fund
 
       - name: Generate stats SVGs
         env:
