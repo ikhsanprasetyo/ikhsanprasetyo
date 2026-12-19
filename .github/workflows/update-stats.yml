@@ -1,0 +1,127 @@
+name: Update GitHub Stats
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-stats.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Clone github-readme-stats
+        run: |
+          git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
+          cd /tmp/grs
+          npm ci --omit=dev
+
+      - name: Generate stats SVGs
+        env:
+          PAT_1: ${{ secrets.GH_TOKEN }}
+          OUT_DIR: ${{ github.workspace }}/resources/stats
+          GH_USERNAME: ${{ github.repository_owner }}
+        run: |
+          mkdir -p "$OUT_DIR"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+            import { pathToFileURL } from "node:url";
+
+            const grsDir = "/tmp/grs";
+            const outDir = process.env.OUT_DIR;
+            const username = process.env.GH_USERNAME;
+
+            const { default: statsHandler } = await import(
+              pathToFileURL(path.join(grsDir, "api/index.js")).href
+            );
+            const { default: langsHandler } = await import(
+              pathToFileURL(path.join(grsDir, "api/top-langs.js")).href
+            );
+
+            function createMockRes(outPath) {
+              return {
+                statusCode: 200,
+                headers: {},
+                setHeader(k, v) {
+                  this.headers[k] = v;
+                },
+                status(code) {
+                  this.statusCode = code;
+                  return this;
+                },
+                send(body) {
+                  const text = String(body);
+                  if (this.statusCode >= 400 || text.includes("Something went wrong")) {
+                    throw new Error(`Failed to generate ${outPath} (${this.statusCode}): ${text}`);
+                  }
+                  fs.writeFileSync(outPath, text, "utf8");
+                  console.log(`Generated ${outPath} (${Buffer.byteLength(text)} bytes)`);
+                },
+              };
+            }
+
+            await statsHandler(
+              {
+                query: {
+                  username,
+                  show_icons: "true",
+                  include_all_commits: "true",
+                  count_private: "true",
+                  theme: "dark",
+                  border_color: "384373",
+                  bg_color: "384373",
+                  text_color: "E7E7E7",
+                  title_color: "7186E6",
+                  border_radius: "4",
+                },
+              },
+              createMockRes(path.join(outDir, "github-stats.svg"))
+            );
+
+            await langsHandler(
+              {
+                query: {
+                  username,
+                  hide_progress: "false",
+                  layout: "donut",
+                  size_weight: "0.5",
+                  count_weight: "0.5",
+                  theme: "dark",
+                  border_color: "384373",
+                  bg_color: "384373",
+                  text_color: "E7E7E7",
+                  title_color: "7186E6",
+                  border_radius: "4",
+                },
+              },
+              createMockRes(path.join(outDir, "top-langs.svg"))
+            );
+          '
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resources/stats/*.svg
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update github stats svg [skip ci]"
+            git push
+          fi
