@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">ikhsanprasetyo's GitHub Stats, Rank: B+</title>
-        <desc id="descId">Total Stars Earned: 62, Total Commits  : 341, Total PRs: 1321, Total Issues: 0, Contributed to (last year): 17</desc>
+        <desc id="descId">Total Stars Earned: 62, Total Commits  : 341, Total PRs: 1323, Total Issues: 0, Contributed to (last year): 17</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 117.72830173617942;
+        stroke-dashoffset: 117.72830171704366;
       }
     }
   
